@@ -1,37 +1,39 @@
-import time
 import datetime
-import webbrowser
 import os
+import time
+import webbrowser
 
 
-def configurar_alarma_youtube(hora_alarma):
-    archivo_links = "lista_alarma.txt"
+def set_youtube_alarm(alarm_time):
+    links_file = "lista_alarma.txt"
 
-        print(f"Error: No encuentro el archivo {archivo_links}")
+    # NOTE: Fix the indentation error here if needed
+    if not os.path.exists(links_file):
+        print(f"Error: Cannot find the file {links_file}")
         return
 
-    print(f"Alarma configurada para las {hora_alarma}. Esperando...")
+    print(f"Alarm set for {alarm_time}. Waiting...")
 
     while True:
-        ahora = datetime.datetime.now().strftime("%I:%M %p")
+        now = datetime.datetime.now().strftime("%I:%M %p")
 
-        if ahora.upper() == hora_alarma.upper():
-            print("¡Hora de despertar! Abriendo YouTube...")
+        if now.upper() == alarm_time.upper():
+            print("Time to wake up! Opening YouTube...")
 
-            # 2. Abrimos el archivo y leemos el contenido
-            with open(archivo_links, "r") as f:
-                # .read() lee todo el contenido y .strip() quita espacios extra
+            # 2. Open the file and read the content
+            with open(links_file, "r") as f:
+                # .read() reads all content and .strip() removes extra spaces
                 link = f.read().strip()
 
             if link:
                 webbrowser.open(link)
             else:
-                print("El archivo está vacío, no hay link que abrir.")
+                print("The file is empty, there is no link to open.")
 
             break
 
-        # 3. Pausa de 1 segundo para no saturar el procesador
+        # 3. 1-second pause to prevent CPU overload
         time.sleep(1)
 
 
-configurar_alarma_youtube("03:51 pm")
+set_youtube_alarm("03:51 pm")
